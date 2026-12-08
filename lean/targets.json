@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-133737-349E-BesselCoefficientNullSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(a_m)_{m\\geq1}$ be a sequence of nonnegative real numbers with $a_m\\to0$. Does there exist a real-valued $f\\in L^1([0,1],x\\,dx)$ whose order-zero Bessel–Fourier coefficients satisfy both\n\n$$\na_m\\leq\\frac{f_m}{\\sqrt{j_m}}\\quad(m=1,2,\\ldots),\\qquad \\lim_{m\\to\\infty}\\frac{f_m}{\\sqrt{j_m}}=0.\n$$",
+          "title": "Acosta Babb’s Conjecture 2 on order-zero Bessel–Fourier coefficients",
+          "value": "This asks whether one integrable radial profile can realize arbitrarily slow decay of the normalized order-zero coefficients in every mode. The endpoint uses the radial area weight and the square-root growth scale."
+        },
+        "zh": {
+          "statement": "设 $(a_m)_{m\\geq1}$ 是趋于零的非负实数列。是否存在同一个实值函数 $f\\in L^1([0,1],x\\,dx)$，使其零阶贝塞尔–傅里叶系数满足\n\n$$\na_m\\leq\\frac{f_m}{\\sqrt{j_m}}\\quad(m=1,2,\\ldots),\\qquad \\lim_{m\\to\\infty}\\frac{f_m}{\\sqrt{j_m}}=0.\n$$",
+          "title": "Acosta Babb 关于零阶贝塞尔–傅里叶系数的猜想 2",
+          "value": "此题问在径向面积权下，能否用同一个可积函数，使以正零点平方根归一化的零阶系数在每个模态上逐项支配任意给定的趋零列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan L. Acosta Babb"
+        ],
+        "locator": "arXiv:2410.17681v1, §6, printed and PDF p. 19, Conjecture 2. Coefficient normalization on p. 3, indices on p. 5, and zero convention in §2, Lemma 2.2, p. 6.",
+        "path": "README.md",
+        "prior_credit": "Ryan L. Acosta Babb poses this endpoint conjecture in arXiv:2410.17681v1 and derives it conditionally in the journal version’s Corollary 5.2. TrureTuring’s AcostaBabbKernelRefutation.result and Principia Math in Progress’s independently archived proof refute the separate weighted kernel positivity conjecture.",
+        "revision": "ad73439fbb9691cd96c34ec790d4426ec5b99561",
+        "sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15"
+      },
+      "state": "preparing",
+      "target_digest": "2bc2397110f4cfab049584a173cff1a219cfc6123d0cbe6996ea49fc1ccdee88"
+    }
+  }
 }
