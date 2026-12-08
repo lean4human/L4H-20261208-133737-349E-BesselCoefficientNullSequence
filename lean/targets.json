@@ -24,6 +24,30 @@
           "value": "此题问在径向面积权下，能否用同一个可积函数，使以正零点平方根归一化的零阶系数在每个模态上逐项支配任意给定的趋零列。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean index zero represents the first positive root j₁ and includes the first inequality. Endpoints of [0,1] are null sets for the radial measure.",
+        "correspondence": {
+          "conclusion": "There is a single real weighted-integrable profile for which all coefficients divided by √jₘ dominate the corresponding inputs and tend to zero.",
+          "correspondence": "The frozen text and Lean agree on the paper’s input, radial measure, coefficient formula and two simultaneous outputs. Lean shifts the index by one.",
+          "definitions": "Mathlib’s integer-order first-kind Bessel function restricted to the real axis, the increasing positive zeros of J₀, the measure x dx on [0,1], and fₘ defined by the radial coefficient formula on p. 3.",
+          "hypotheses": "The input is any sequence of nonnegative real numbers on the positive integers tending to zero.",
+          "reviewer": "site-review-GKTze6OpLpeLyyN4eVTlGnMQd035KgntOTaCkXbZTTA",
+          "scope": "The unrestricted order-zero endpoint in arXiv v1 Conjecture 2. The kernel condition in v1 Conjecture 1 and the parity restriction in v1 Conjecture 3 are separate assertions.",
+          "source_statement": "Ryan L. Acosta Babb, arXiv:2410.17681v1 (23 October 2024), §6, p. 19, Conjecture 2. See pp. 2–3 for order and normalization, p. 5 for indexing, and p. 6, Lemma 2.2, for positive zeros."
+        },
+        "dependencies": "Preprint pp. 2–3 and 5–6, Mathlib’s Bessel series and interval integrals, and the standard existence and simplicity of positive J₀ zeros (DLMF §10.21(i)). The independent Lean checks verify normalization, measure, reindexing and agreement with the increasing enumeration.",
+        "domains": "All real null sequences with nonnegative terms, all positive mode indices, and real representatives of L¹([0,1], x dx).",
+        "evidence": {
+          "audit_sha256": "a399b5462a19fa6c494e4658a351b2e917ab8d10b7d20379c7f29c11798cfd9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2dc5a9f2939c665c575a9e86e545596e62055fd74398825317b36c597833ed9"
+        },
+        "nonvacuity": "The input may be any nonnegative null sequence, including one with an arbitrarily large first term. The positive roots exist and are simple, and J₀′ = −J₁ gives a nonzero normalization denominator at every root.",
+        "preparer": "site-publication-ad73439fbb9691cd96c34ec790d4426ec5b99561",
+        "reviewer": "site-review-GKTze6OpLpeLyyN4eVTlGnMQd035KgntOTaCkXbZTTA",
+        "source_sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15",
+        "target_digest": "2bc2397110f4cfab049584a173cff1a219cfc6123d0cbe6996ea49fc1ccdee88"
+      },
       "source": {
         "authors": [
           "Ryan L. Acosta Babb"
@@ -34,7 +58,7 @@
         "revision": "ad73439fbb9691cd96c34ec790d4426ec5b99561",
         "sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bc2397110f4cfab049584a173cff1a219cfc6123d0cbe6996ea49fc1ccdee88"
     }
   }
