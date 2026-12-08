@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean index zero represents the first positive root j₁ and includes the first inequality. Endpoints of [0,1] are null sets for the radial measure.",
+      "clause": "nonnegative-null-input",
+      "conclusion": "Each qualifying sequence is a separate input to the existential assertion.",
+      "definitions": "Tendsto atTop (𝓝 0) expresses convergence of the sequence to zero. Dropping or adding an index-zero term in the paper convention preserves that limit.",
+      "dependencies": "Conjecture 2, p. 19, and the natural-number convention on p. 5. The compiled acostaBabb_paper_iff checks reindexing in both directions.",
+      "hypotheses": "The input is any sequence of nonnegative real numbers on the positive integers tending to zero.",
+      "nonvacuity": "Zero, 1/m, and finite modifications preserving nonnegativity are valid inputs.",
+      "quantifiers": "The outer quantifier ranges over all real sequences. Paper mode m ≥ 1 corresponds to Lean n = m − 1.",
+      "scope_and_credit": "Ryan L. Acosta Babb proposed this endpoint existence statement in 2024. The version of record derives it from kernel positivity in Corollary 5.2, p. 13. The TrureTuring and Principia Math in Progress counterexamples concern the separate weighted-kernel conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values at either endpoint may be chosen independently on this measure-zero set.",
+      "clause": "weighted-integrable-profile",
+      "conclusion": "The same real f supplies all inequalities and the normalized coefficient limit.",
+      "definitions": "acostaBabbWeight restricts real Lebesgue measure to [0,1] and takes density x there.",
+      "dependencies": "Preprint pp. 2–3 and 19. The compiled acostaBabb_integrable_iff and acostaBabb_weighted_integral check the measure and integral.",
+      "hypotheses": "Weighted integrability is the required property of the witness. Values outside [0,1] do not affect the measure or coefficients.",
+      "nonvacuity": "The real restriction preserves the source order comparison. If complex-valued profiles with real coefficients are allowed, taking the real part preserves these coefficients and weighted integrability.",
+      "quantifiers": "A single f is chosen for the entire sequence.",
+      "scope_and_credit": "Ryan L. Acosta Babb proposed this endpoint existence statement in 2024. The version of record derives it from kernel positivity in Corollary 5.2, p. 13. The TrureTuring and Principia Math in Progress counterexamples concern the separate weighted-kernel conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial infimum is the first strictly positive zero. The orientation from 0 to 1 agrees with integration over [0,1].",
+      "clause": "roots-and-fourier-normalization",
+      "conclusion": "The formal expression gives exactly fₘ with the factor 2/J₁(jₘ)² and the radial weight.",
+      "definitions": "acostaBabbZero starts with the infimum of all positive zeros of J₀, and recursively takes the infimum of positive zeros above the preceding one. acostaBabbBesselJ has the standard integer-order normalization.",
+      "dependencies": "Preprint p. 3, Lemma 2.2 and Eq. (2.6) on p. 6, and DLMF §10.21(i). The compiled series and zero-enumeration lemmas verify the normalization and recursive convention.",
+      "hypotheses": "The source uses the m-th positive zero of J₀ in increasing order. Mathematical existence and simplicity make the infima attained and the factors J₁(jₘ) nonzero.",
+      "nonvacuity": "The input may be any nonnegative null sequence, including one with an arbitrarily large first term. The positive roots exist and are simple, and J₀′ = −J₁ gives a nonzero normalization denominator at every root.",
+      "quantifiers": "The coefficient formula is fixed for every f and positive mode m.",
+      "scope_and_credit": "Ryan L. Acosta Babb proposed this endpoint existence statement in 2024. The version of record derives it from kernel positivity in Corollary 5.2, p. 13. The TrureTuring and Principia Math in Progress counterexamples concern the separate weighted-kernel conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound applies even in the first mode and when an input term is zero.",
+      "clause": "pointwise-domination-and-limit",
+      "conclusion": "There is a single real weighted-integrable profile for which all coefficients divided by √jₘ dominate the corresponding inputs and tend to zero.",
+      "definitions": "Both clauses divide by the square root of the positive J₀ zero in the same mode.",
+      "dependencies": "Conjecture 2, p. 19. Corollary 5.2 of the version of record restates this conclusion under its kernel premise.",
+      "hypotheses": "The lower bound aₘ is already assumed nonnegative. The function and measure are those fixed by the existential clause.",
+      "nonvacuity": "A positive first input imposes a positive first coefficient. A witness that only satisfies the limit or only dominates will not satisfy the conjunction.",
+      "quantifiers": "The domination inequality holds for every n. The limit concerns that same sequence of normalized coefficients.",
+      "scope_and_credit": "Ryan L. Acosta Babb proposed this endpoint existence statement in 2024. The version of record derives it from kernel positivity in Corollary 5.2, p. 13. The TrureTuring and Principia Math in Progress counterexamples concern the separate weighted-kernel conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2dc5a9f2939c665c575a9e86e545596e62055fd74398825317b36c597833ed9",
+  "repository": "lean4human/L4H-20261208-133737-349E-BesselCoefficientNullSequence",
+  "reviewer_operation": "site-review-GKTze6OpLpeLyyN4eVTlGnMQd035KgntOTaCkXbZTTA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Ryan L. Acosta Babb, arXiv:2410.17681v1 (23 October 2024), §6, p. 19, Conjecture 2. See pp. 2–3 for order and normalization, p. 5 for indexing, and p. 6, Lemma 2.2, for positive zeros. The published bilingual statement, frozen manuscript and preparation file agree on arbitrary nonnegative null input, a single weighted-integrable real function, and pointwise dominance with a coefficient limit. The formal target bytes match the frozen publication and the review digest. The target and the source equivalence checks compile under the pinned Lean and Mathlib revisions. The unrestricted order-zero endpoint in arXiv v1 Conjecture 2. The kernel condition in v1 Conjecture 1 and the parity restriction in v1 Conjecture 3 are separate assertions.",
+  "source_digest": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15",
+  "target_id": "proposition"
+}
