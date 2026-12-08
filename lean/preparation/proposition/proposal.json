@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a sequence of nonnegative real numbers with $a_m\\to0$",
+      "id": "nonnegative-null-input",
+      "lean_fragment": "∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n) → Tendsto a atTop (𝓝 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a real-valued $f\\in L^1([0,1],x\\,dx)$",
+      "id": "weighted-integrable-profile",
+      "lean_fragment": "∃ f : ℝ → ℝ, Integrable f acostaBabbWeight ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f_m=\\frac{2}{J_1(j_m)^2}\\int_0^1 f(x)J_0(j_m x)\\,x\\,dx.",
+      "id": "roots-and-fourier-normalization",
+      "lean_fragment": "let j := acostaBabbZero n\n  2 / (acostaBabbBesselJ 1 j) ^ 2 *\n    (∫ x in (0 : ℝ)..1, f x * acostaBabbBesselJ 0 (j * x) * x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_m\\leq\\frac{f_m}{\\sqrt{j_m}}\\quad(m=1,2,\\ldots),\\qquad \\lim_{m\\to\\infty}\\frac{f_m}{\\sqrt{j_m}}=0.",
+      "id": "pointwise-domination-and-limit",
+      "lean_fragment": "(∀ n, a n ≤ acostaBabbCoefficient f n / Real.sqrt (acostaBabbZero n)) ∧\n      Tendsto (fun n => acostaBabbCoefficient f n / Real.sqrt (acostaBabbZero n)) atTop (𝓝 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad73439fbb9691cd96c34ec790d4426ec5b99561",
+  "reading": {
+    "en": {
+      "contribution": "The target retains both conclusions for one profile, namely domination of an arbitrary nonnegative null sequence in every mode and convergence of the normalized coefficients to zero.",
+      "credit": "Ryan L. Acosta Babb proposed this endpoint existence statement in 2024. The version of record derives it from kernel positivity in Corollary 5.2, p. 13. The TrureTuring and Principia Math in Progress counterexamples concern the separate weighted-kernel conjecture.",
+      "motivation": "The paper proves related slow-decay results below the endpoint and asks whether the radial L¹ condition suffices for the square-root normalization at the endpoint.",
+      "statement": "Let $(a_m)_{m\\geq1}$ be a sequence of nonnegative real numbers with $a_m\\to0$. Does there exist a real-valued $f\\in L^1([0,1],x\\,dx)$ whose order-zero Bessel–Fourier coefficients satisfy both\n\n$$\na_m\\leq\\frac{f_m}{\\sqrt{j_m}}\\quad(m=1,2,\\ldots),\\qquad \\lim_{m\\to\\infty}\\frac{f_m}{\\sqrt{j_m}}=0.\n$$",
+      "title": "Acosta Babb’s Conjecture 2 on order-zero Bessel–Fourier coefficients"
+    },
+    "zh": {
+      "contribution": "目标要求同一个径向可积函数的归一化系数在每个模态上支配给定的非负趋零列，同时也趋于零。",
+      "credit": "Ryan L. Acosta Babb 于 2024 年提出这一端点问题。期刊版第 13 页推论 5.2 从核正性推出该结论。TrureTuring 和 Principia Math in Progress 的反例针对独立的加权核正性猜想。",
+      "motivation": "原文证明了次临界指数下的相关慢衰减结果，并追问以径向面积为权的可积函数能否实现平方根归一化下的端点结论。",
+      "statement": "设 $(a_m)_{m\\geq1}$ 是趋于零的非负实数列。是否存在同一个实值函数 $f\\in L^1([0,1],x\\,dx)$，使其零阶贝塞尔–傅里叶系数满足\n\n$$\na_m\\leq\\frac{f_m}{\\sqrt{j_m}}\\quad(m=1,2,\\ldots),\\qquad \\lim_{m\\to\\infty}\\frac{f_m}{\\sqrt{j_m}}=0.\n$$",
+      "title": "Acosta Babb 关于零阶贝塞尔–傅里叶系数的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-133737-349E-BesselCoefficientNullSequence",
+  "review_scope": {
+    "boundary_cases": "Lean index zero represents the first positive root j₁ and includes the first inequality. Endpoints of [0,1] are null sets for the radial measure.",
+    "correspondence": {
+      "conclusion": "There is a single real weighted-integrable profile for which all coefficients divided by √jₘ dominate the corresponding inputs and tend to zero.",
+      "correspondence": "The frozen text and Lean agree on the paper’s input, radial measure, coefficient formula and two simultaneous outputs. Lean shifts the index by one.",
+      "definitions": "Mathlib’s integer-order first-kind Bessel function restricted to the real axis, the increasing positive zeros of J₀, the measure x dx on [0,1], and fₘ defined by the radial coefficient formula on p. 3.",
+      "hypotheses": "The input is any sequence of nonnegative real numbers on the positive integers tending to zero.",
+      "reviewer": "site-review-GKTze6OpLpeLyyN4eVTlGnMQd035KgntOTaCkXbZTTA",
+      "scope": "The unrestricted order-zero endpoint in arXiv v1 Conjecture 2. The kernel condition in v1 Conjecture 1 and the parity restriction in v1 Conjecture 3 are separate assertions.",
+      "source_statement": "Ryan L. Acosta Babb, arXiv:2410.17681v1 (23 October 2024), §6, p. 19, Conjecture 2. See pp. 2–3 for order and normalization, p. 5 for indexing, and p. 6, Lemma 2.2, for positive zeros."
+    },
+    "dependencies": "Preprint pp. 2–3 and 5–6, Mathlib’s Bessel series and interval integrals, and the standard existence and simplicity of positive J₀ zeros (DLMF §10.21(i)). The independent Lean checks verify normalization, measure, reindexing and agreement with the increasing enumeration.",
+    "domains": "All real null sequences with nonnegative terms, all positive mode indices, and real representatives of L¹([0,1], x dx).",
+    "nonvacuity": "The input may be any nonnegative null sequence, including one with an arbitrarily large first term. The positive roots exist and are simple, and J₀′ = −J₁ gives a nonzero normalization denominator at every root.",
+    "preparer": "site-publication-ad73439fbb9691cd96c34ec790d4426ec5b99561",
+    "reviewer": "site-review-GKTze6OpLpeLyyN4eVTlGnMQd035KgntOTaCkXbZTTA",
+    "source_sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15",
+    "target_digest": "2bc2397110f4cfab049584a173cff1a219cfc6123d0cbe6996ea49fc1ccdee88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan L. Acosta Babb"
+    ],
+    "locator": "arXiv:2410.17681v1, §6, printed and PDF p. 19, Conjecture 2. Coefficient normalization on p. 3, indices on p. 5, and zero convention in §2, Lemma 2.2, p. 6.",
+    "path": "README.md",
+    "prior_credit": "Ryan L. Acosta Babb poses this endpoint conjecture in arXiv:2410.17681v1 and derives it conditionally in the journal version’s Corollary 5.2. TrureTuring’s AcostaBabbKernelRefutation.result and Principia Math in Progress’s independently archived proof refute the separate weighted kernel positivity conjecture.",
+    "revision": "ad73439fbb9691cd96c34ec790d4426ec5b99561",
+    "sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15"
+  },
+  "source_digest": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15",
+  "sources": {
+    "README.md": {
+      "sha256": "2817168571d07f7640958e76b522ecb20a8e0bce3c52a396c87ac49bb24c0a15"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Bessel\nimport Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic\n\nopen Filter MeasureTheory Set\nopen scoped Topology\n\n/-- The real Bessel function of the first kind at integer order. -/\nnoncomputable def acostaBabbBesselJ (order : ℕ) (x : ℝ) : ℝ :=\n  (Complex.besselJ (order : ℂ) (x : ℂ)).re\n\n/-- Index 0 is the first positive zero of J₀. Subsequent indices enumerate the\npositive zeros in increasing order. -/\nnoncomputable def acostaBabbZero : ℕ → ℝ\n  | 0 => sInf {x : ℝ | 0 < x ∧ acostaBabbBesselJ 0 x = 0}\n  | n + 1 => sInf {x : ℝ | acostaBabbZero n < x ∧ 0 < x ∧ acostaBabbBesselJ 0 x = 0}\n\n/-- The measure x dx on [0,1]. -/\nnoncomputable def acostaBabbWeight : Measure ℝ :=\n  (volume.restrict (Icc (0 : ℝ) 1)).withDensity ENNReal.ofReal\n\n/-- The coefficient f_(n+1) with the paper's normalization on p. 3. -/\nnoncomputable def acostaBabbCoefficient (f : ℝ → ℝ) (n : ℕ) : ℝ :=\n  let j := acostaBabbZero n\n  2 / (acostaBabbBesselJ 1 j) ^ 2 *\n    (∫ x in (0 : ℝ)..1, f x * acostaBabbBesselJ 0 (j * x) * x)\n\n/-- Acosta Babb, arXiv:2410.17681v1, §6, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n) → Tendsto a atTop (𝓝 0) →\n    ∃ f : ℝ → ℝ, Integrable f acostaBabbWeight ∧\n      (∀ n, a n ≤ acostaBabbCoefficient f n / Real.sqrt (acostaBabbZero n)) ∧\n      Tendsto (fun n => acostaBabbCoefficient f n / Real.sqrt (acostaBabbZero n)) atTop (𝓝 0)\n",
+    "state": "preparing",
+    "target_digest": "2bc2397110f4cfab049584a173cff1a219cfc6123d0cbe6996ea49fc1ccdee88"
+  },
+  "target_id": "proposition"
+}
